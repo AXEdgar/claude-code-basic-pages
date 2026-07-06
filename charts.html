@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Analytics Report</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: "#090A14",
+            primary: "#DF6B33",
+          },
+          fontFamily: {
+            heading: ["Poppins", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+    .chart-box {
+      position: relative;
+      height: 16rem;
+    }
+    @media (min-width: 640px) {
+      .chart-box {
+        height: 18rem;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg text-white min-h-screen px-4 py-8 sm:px-6 lg:px-8 sm:py-10">
+
+  <div class="max-w-7xl mx-auto">
+
+    <!-- Back link -->
+    <a href="login.html" class="inline-flex items-center gap-1.5 text-sm text-gray-400 hover:text-primary transition mb-6">
+      <i data-lucide="arrow-left" class="w-4 h-4"></i>
+      Back to Sign In
+    </a>
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
+          <i data-lucide="bar-chart-3" class="w-6 h-6 text-primary"></i>
+        </div>
+        <div>
+          <h1 class="font-heading font-extrabold text-xl sm:text-2xl text-white">E-Commerce Analytics Report</h1>
+          <p class="text-gray-400 text-sm mt-0.5">Revenue, business performance &amp; marketing metrics overview</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 text-sm text-gray-400 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 self-start sm:self-auto">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+        <span>Jan 1 – Jun 30, 2026</span>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="flex items-center gap-1 border-b border-white/10 mb-8 overflow-x-auto" role="tablist">
+      <button type="button" data-tab="overview" role="tab" aria-selected="true" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 border-primary text-white whitespace-nowrap transition">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+        Overview
+      </button>
+      <button type="button" data-tab="sales" role="tab" aria-selected="false" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap transition">
+        <i data-lucide="trophy" class="w-4 h-4"></i>
+        Top Sales Employees
+      </button>
+      <button type="button" data-tab="region" role="tab" aria-selected="false" class="tab-btn inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-gray-400 hover:text-white whitespace-nowrap transition">
+        <i data-lucide="map-pin" class="w-4 h-4"></i>
+        Revenue by Region
+      </button>
+    </nav>
+
+    <!-- Overview Tab -->
+    <div data-tabpanel="overview">
+
+    <!-- KPI Stat Tiles -->
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2">
+          <i data-lucide="wallet" class="w-4 h-4"></i>
+          <span>Total Revenue</span>
+        </div>
+        <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">$2.56M</p>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-green-400">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>+12.4%
+        </span>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2">
+          <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+          <span>Total Orders</span>
+        </div>
+        <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">8,432</p>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-green-400">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>+8.1%
+        </span>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2">
+          <i data-lucide="receipt" class="w-4 h-4"></i>
+          <span>Avg. Order Value</span>
+        </div>
+        <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">$303</p>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-green-400">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>+3.9%
+        </span>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2">
+          <i data-lucide="percent" class="w-4 h-4"></i>
+          <span>Conversion Rate</span>
+        </div>
+        <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">3.42%</p>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-red-400">
+          <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>-0.3pp
+        </span>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>New Customers</span>
+        </div>
+        <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">2,150</p>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-green-400">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>+15.2%
+        </span>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5">
+        <div class="flex items-center gap-2 text-gray-400 text-xs sm:text-sm mb-2">
+          <i data-lucide="target" class="w-4 h-4"></i>
+          <span>Marketing ROAS</span>
+        </div>
+        <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">4.8x</p>
+        <span class="inline-flex items-center gap-1 mt-1.5 text-xs font-medium text-green-400">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>+0.4x
+        </span>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+
+      <!-- Revenue Trend (full width, single series) -->
+      <div class="lg:col-span-2 bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="trending-up" class="w-5 h-5 text-primary"></i>
+            <div>
+              <h2 class="font-heading font-bold text-white text-base sm:text-lg">Revenue Trend</h2>
+              <p class="text-gray-500 text-xs mt-0.5">Monthly sales revenue — last 12 months</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">$238K</p>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-green-400">
+              <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>+12.4% vs. last month
+            </span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="revenueTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Revenue by Category (single-hue magnitude ranking) -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="layers" class="w-5 h-5 text-primary"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Revenue by Category</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Current period, ranked high to low</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="categoryRevenueChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Business Results: Revenue vs Profit (2-series categorical) -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="banknote" class="w-5 h-5 text-primary"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Business Results</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Revenue vs. profit by quarter</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="businessResultsChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Traffic by Marketing Channel (single-hue magnitude ranking) -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="share-2" class="w-5 h-5 text-blue-400"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Traffic by Channel</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Sessions per marketing channel, current period</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="channelTrafficChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Conversion Funnel (ordinal, one-hue ramp) -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="filter" class="w-5 h-5 text-blue-400"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Conversion Funnel</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Visitor journey from landing to purchase</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="funnelChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tables -->
+    <section class="space-y-6">
+
+      <!-- Top Selling Products -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="package" class="w-5 h-5 text-primary"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Top Selling Products</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Ranked by revenue, current period</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[640px]">
+            <thead>
+              <tr class="text-left text-gray-400 text-xs uppercase tracking-wide border-b border-white/10">
+                <th class="py-3 pr-4 font-medium">Product</th>
+                <th class="py-3 pr-4 font-medium">Category</th>
+                <th class="py-3 pr-4 font-medium text-right">Units Sold</th>
+                <th class="py-3 pr-4 font-medium text-right">Revenue</th>
+                <th class="py-3 pl-4 font-medium text-right">Growth</th>
+              </tr>
+            </thead>
+            <tbody id="topProductsBody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Marketing Campaign Performance -->
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="megaphone" class="w-5 h-5 text-blue-400"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Marketing Campaign Performance</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Spend, conversions &amp; return on ad spend, current period</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[720px]">
+            <thead>
+              <tr class="text-left text-gray-400 text-xs uppercase tracking-wide border-b border-white/10">
+                <th class="py-3 pr-4 font-medium">Campaign</th>
+                <th class="py-3 pr-4 font-medium">Channel</th>
+                <th class="py-3 pr-4 font-medium text-right">Spend</th>
+                <th class="py-3 pr-4 font-medium text-right">Clicks</th>
+                <th class="py-3 pr-4 font-medium text-right">Conversions</th>
+                <th class="py-3 pr-4 font-medium text-right">CPA</th>
+                <th class="py-3 pl-4 font-medium text-right">ROAS</th>
+              </tr>
+            </thead>
+            <tbody id="campaignPerformanceBody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <!-- /Overview Tab -->
+
+    <!-- Top Sales Employees Tab -->
+    <div data-tabpanel="sales" class="hidden">
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm mb-6">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="trophy" class="w-5 h-5 text-blue-400"></i>
+            <div>
+              <h2 class="font-heading font-bold text-white text-base sm:text-lg">Top 10 Sales Employees</h2>
+              <p class="text-gray-500 text-xs mt-0.5">Ranked by revenue generated, current quarter</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 text-sm text-gray-400 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2 shrink-0">
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            <span>Q2 2026</span>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="salesEmployeeChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="users" class="w-5 h-5 text-blue-400"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Sales Team Leaderboard</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Orders closed &amp; target achievement, current quarter</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[640px]">
+            <thead>
+              <tr class="text-left text-gray-400 text-xs uppercase tracking-wide border-b border-white/10">
+                <th class="py-3 pr-4 font-medium">Rank</th>
+                <th class="py-3 pr-4 font-medium">Employee</th>
+                <th class="py-3 pr-4 font-medium">Branch</th>
+                <th class="py-3 pr-4 font-medium text-right">Orders Closed</th>
+                <th class="py-3 pr-4 font-medium text-right">Revenue Generated</th>
+                <th class="py-3 pl-4 font-medium text-right">Target</th>
+              </tr>
+            </thead>
+            <tbody id="salesEmployeeBody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- /Top Sales Employees Tab -->
+
+    <!-- Revenue by Region Tab -->
+    <div data-tabpanel="region" class="hidden">
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm mb-6">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Revenue by Geographic Region</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Current period, ranked high to low</p>
+          </div>
+        </div>
+        <div class="chart-box">
+          <canvas id="regionRevenueChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-5 sm:p-6 backdrop-blur-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <i data-lucide="globe" class="w-5 h-5 text-primary"></i>
+          <div>
+            <h2 class="font-heading font-bold text-white text-base sm:text-lg">Regional Performance</h2>
+            <p class="text-gray-500 text-xs mt-0.5">Orders, average order value &amp; growth by region</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm min-w-[560px]">
+            <thead>
+              <tr class="text-left text-gray-400 text-xs uppercase tracking-wide border-b border-white/10">
+                <th class="py-3 pr-4 font-medium">Region</th>
+                <th class="py-3 pr-4 font-medium text-right">Orders</th>
+                <th class="py-3 pr-4 font-medium text-right">Revenue</th>
+                <th class="py-3 pr-4 font-medium text-right">Avg. Order Value</th>
+                <th class="py-3 pl-4 font-medium text-right">Growth</th>
+              </tr>
+            </thead>
+            <tbody id="regionRevenueBody" class="divide-y divide-white/5"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <!-- /Revenue by Region Tab -->
+
+    <footer class="text-center text-xs text-gray-600 mt-10 pb-2">
+      All figures on this page are mock data for demonstration purposes only.
+    </footer>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    /* ---------------------------------------------------------------------
+     * Color roles (validated against dark surface #090A14 with
+     * scripts/validate_palette.js from the dataviz skill — all checks pass)
+     * ------------------------------------------------------------------- */
+    const COLOR_PRIMARY = "#DF6B33";   // brand accent — revenue-related charts
+    const COLOR_BLUE = "#3987E5";      // secondary categorical — profit / marketing charts
+    const COLOR_FUNNEL_RAMP = ["#86b6ef", "#5598e7", "#2a78d6", "#1c5cab"]; // ordinal, light -> dark
+    const COLOR_GOOD = "#22c55e";
+    const COLOR_CRITICAL = "#e66767";
+    const GRID_COLOR = "rgba(255, 255, 255, 0.06)";
+    const TEXT_MUTED = "#9ca3af";
+    const TOOLTIP_BG = "#12131f";
+    const TOOLTIP_BORDER = "rgba(255, 255, 255, 0.1)";
+
+    Chart.defaults.font.family = "Inter, sans-serif";
+    Chart.defaults.color = TEXT_MUTED;
+    Chart.defaults.plugins.tooltip.backgroundColor = TOOLTIP_BG;
+    Chart.defaults.plugins.tooltip.borderColor = TOOLTIP_BORDER;
+    Chart.defaults.plugins.tooltip.borderWidth = 1;
+    Chart.defaults.plugins.tooltip.padding = 10;
+    Chart.defaults.plugins.tooltip.titleColor = "#ffffff";
+    Chart.defaults.plugins.tooltip.bodyColor = "#d1d5db";
+    Chart.defaults.plugins.tooltip.cornerRadius = 8;
+    Chart.defaults.plugins.tooltip.titleFont = { weight: "600" };
+    Chart.defaults.plugins.tooltip.displayColors = false;
+
+    const formatCompactCurrency = (n) =>
+      new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(n);
+    const formatCompactNumber = (n) =>
+      new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+    const formatCurrency = (n) =>
+      new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
+
+    /* ---------------------------------------------------------------------
+     * Mock data
+     * ------------------------------------------------------------------- */
+    const revenueTrend = {
+      labels: ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+      values: [158000, 162000, 171000, 185000, 210000, 268000, 190000, 175000, 198000, 205000, 221000, 238000],
+    };
+
+    const categoryRevenue = {
+      labels: ["Electronics", "Fashion", "Home & Living", "Beauty & Personal Care", "Sports & Outdoors", "Others"],
+      values: [96500, 78200, 54300, 41800, 28900, 16700],
+    };
+
+    const businessResults = {
+      labels: ["Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
+      revenue: [541000, 738000, 612000, 664000],
+      profit: [119000, 198000, 147000, 162000],
+    };
+
+    const channelTraffic = {
+      labels: ["Organic Search", "Paid Search", "Direct", "Social Media", "Email", "Referral"],
+      values: [42300, 28900, 24100, 19800, 12400, 6200],
+    };
+
+    const funnel = {
+      labels: ["Visitors", "Added to Cart", "Checkout Started", "Purchase Completed"],
+      values: [128500, 34200, 18700, 8432],
+    };
+
+    const topProducts = [
+      { name: "Wireless Earbuds Pro", category: "Electronics", units: 3240, revenue: 161800, growth: 18.2 },
+      { name: "Smart Fitness Watch", category: "Electronics", units: 2180, revenue: 130800, growth: 9.4 },
+      { name: "Men's Running Shoes", category: "Fashion", units: 4510, revenue: 99220, growth: 5.1 },
+      { name: "Organic Skincare Set", category: "Beauty & Personal Care", units: 2890, revenue: 86700, growth: 22.7 },
+      { name: "Minimalist Desk Lamp", category: "Home & Living", units: 3760, revenue: 75200, growth: -3.2 },
+      { name: "Yoga Mat Premium", category: "Sports & Outdoors", units: 5120, revenue: 61440, growth: 11.6 },
+    ];
+
+    const campaignPerformance = [
+      { name: "Summer Sale Blast", channel: "Paid Search", spend: 12400, clicks: 48200, conversions: 1860, cpa: 6.67, roas: 5.2 },
+      { name: "Retarget — Cart Abandoners", channel: "Email", spend: 2100, clicks: 15600, conversions: 980, cpa: 2.14, roas: 8.9 },
+      { name: "Instagram Reels Promo", channel: "Social Media", spend: 9800, clicks: 61300, conversions: 1240, cpa: 7.90, roas: 3.6 },
+      { name: "Google Shopping Ads", channel: "Paid Search", spend: 15600, clicks: 39700, conversions: 2010, cpa: 7.76, roas: 4.4 },
+      { name: "Influencer Collab — Beauty", channel: "Social Media", spend: 6500, clicks: 27400, conversions: 690, cpa: 9.42, roas: 3.1 },
+      { name: "Newsletter — New Arrivals", channel: "Email", spend: 850, clicks: 9200, conversions: 410, cpa: 2.07, roas: 6.8 },
+    ];
+
+    const topSalesEmployees = [
+      { name: "Sarah Mitchell", region: "Ho Chi Minh City", orders: 410, revenue: 182000, achievement: 145 },
+      { name: "James Carter", region: "Hanoi", orders: 380, revenue: 167000, achievement: 132 },
+      { name: "Linda Nguyen", region: "Ho Chi Minh City", orders: 365, revenue: 159000, achievement: 128 },
+      { name: "David Chen", region: "Da Nang", orders: 340, revenue: 148000, achievement: 121 },
+      { name: "Emily Rodriguez", region: "Hanoi", orders: 320, revenue: 139000, achievement: 115 },
+      { name: "Michael Tran", region: "Can Tho", orders: 300, revenue: 126000, achievement: 108 },
+      { name: "Jessica Park", region: "Hai Phong", orders: 280, revenue: 118000, achievement: 104 },
+      { name: "Daniel Kim", region: "Ho Chi Minh City", orders: 260, revenue: 109000, achievement: 98 },
+      { name: "Sophia Martinez", region: "Hanoi", orders: 240, revenue: 98000, achievement: 93 },
+      { name: "Ryan Thompson", region: "Da Nang", orders: 210, revenue: 87000, achievement: 87 },
+    ];
+
+    const revenueByRegion = [
+      { region: "Ho Chi Minh City", orders: 2040, revenue: 612000, aov: 300, growth: 14.2 },
+      { region: "Hanoi", orders: 1650, revenue: 498000, aov: 301.8, growth: 9.8 },
+      { region: "Da Nang", orders: 520, revenue: 156000, aov: 300, growth: 6.1 },
+      { region: "Other Provinces", orders: 440, revenue: 132000, aov: 300, growth: -2.4 },
+      { region: "Hai Phong", orders: 310, revenue: 98000, aov: 316.1, growth: 4.0 },
+      { region: "Can Tho", orders: 260, revenue: 76000, aov: 292.3, growth: -1.5 },
+    ];
+
+    /* ---------------------------------------------------------------------
+     * Charts
+     * ------------------------------------------------------------------- */
+
+    // Revenue Trend — single series area/line, accent hue, no legend needed
+    new Chart(document.getElementById("revenueTrendChart"), {
+      type: "line",
+      data: {
+        labels: revenueTrend.labels,
+        datasets: [{
+          data: revenueTrend.values,
+          borderColor: COLOR_PRIMARY,
+          backgroundColor: "rgba(223, 107, 51, 0.12)",
+          borderWidth: 2,
+          fill: true,
+          tension: 0.35,
+          pointRadius: 0,
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: COLOR_PRIMARY,
+          pointHoverBorderColor: "#090A14",
+          pointHoverBorderWidth: 2,
+        }],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => "Revenue: " + formatCurrency(ctx.parsed.y),
+            },
+          },
+        },
+        scales: {
+          x: { grid: { display: false }, border: { color: GRID_COLOR } },
+          y: {
+            grid: { color: GRID_COLOR },
+            border: { display: false },
+            ticks: { callback: (v) => formatCompactCurrency(v) },
+          },
+        },
+      },
+    });
+
+    // Revenue by Category — single-hue horizontal bar, ranked, no legend
+    new Chart(document.getElementById("categoryRevenueChart"), {
+      type: "bar",
+      data: {
+        labels: categoryRevenue.labels,
+        datasets: [{
+          data: categoryRevenue.values,
+          backgroundColor: COLOR_PRIMARY,
+          borderRadius: 4,
+          borderSkipped: false,
+          maxBarThickness: 20,
+        }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => "Revenue: " + formatCurrency(ctx.parsed.x),
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { color: GRID_COLOR },
+            border: { display: false },
+            ticks: { callback: (v) => formatCompactCurrency(v) },
+          },
+          y: { grid: { display: false }, border: { color: GRID_COLOR } },
+        },
+      },
+    });
+
+    // Business Results — 2-series categorical grouped bar, legend present
+    new Chart(document.getElementById("businessResultsChart"), {
+      type: "bar",
+      data: {
+        labels: businessResults.labels,
+        datasets: [
+          {
+            label: "Revenue",
+            data: businessResults.revenue,
+            backgroundColor: COLOR_PRIMARY,
+            borderRadius: 4,
+            borderSkipped: false,
+            maxBarThickness: 22,
+          },
+          {
+            label: "Profit",
+            data: businessResults.profit,
+            backgroundColor: COLOR_BLUE,
+            borderRadius: 4,
+            borderSkipped: false,
+            maxBarThickness: 22,
+          },
+        ],
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          legend: {
+            position: "top",
+            align: "end",
+            labels: { color: "#d1d5db", boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: "rectRounded" },
+          },
+          tooltip: {
+            displayColors: true,
+            callbacks: {
+              label: (ctx) => ctx.dataset.label + ": " + formatCurrency(ctx.parsed.y),
+            },
+          },
+        },
+        scales: {
+          x: { grid: { display: false }, border: { color: GRID_COLOR } },
+          y: {
+            grid: { color: GRID_COLOR },
+            border: { display: false },
+            ticks: { callback: (v) => formatCompactCurrency(v) },
+          },
+        },
+      },
+    });
+
+    // Traffic by Channel — single-hue horizontal bar, ranked, no legend
+    new Chart(document.getElementById("channelTrafficChart"), {
+      type: "bar",
+      data: {
+        labels: channelTraffic.labels,
+        datasets: [{
+          data: channelTraffic.values,
+          backgroundColor: COLOR_BLUE,
+          borderRadius: 4,
+          borderSkipped: false,
+          maxBarThickness: 20,
+        }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => "Sessions: " + formatCompactNumber(ctx.parsed.x),
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { color: GRID_COLOR },
+            border: { display: false },
+            ticks: { callback: (v) => formatCompactNumber(v) },
+          },
+          y: { grid: { display: false }, border: { color: GRID_COLOR } },
+        },
+      },
+    });
+
+    // Conversion Funnel — ordinal one-hue ramp, light (top) -> dark (bottom)
+    new Chart(document.getElementById("funnelChart"), {
+      type: "bar",
+      data: {
+        labels: funnel.labels,
+        datasets: [{
+          data: funnel.values,
+          backgroundColor: COLOR_FUNNEL_RAMP,
+          borderRadius: 4,
+          borderSkipped: false,
+          maxBarThickness: 28,
+        }],
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => {
+                const pct = ((ctx.parsed.x / funnel.values[0]) * 100).toFixed(1);
+                return formatCompactNumber(ctx.parsed.x) + " (" + pct + "% of visitors)";
+              },
+            },
+          },
+        },
+        scales: {
+          x: {
+            grid: { color: GRID_COLOR },
+            border: { display: false },
+            ticks: { callback: (v) => formatCompactNumber(v) },
+          },
+          y: { grid: { display: false }, border: { color: GRID_COLOR } },
+        },
+      },
+    });
+
+    // Top Sales Employees — single-hue horizontal bar, ranked, no legend.
+    // Lazy-initialized on first visit to the "sales" tab (see tab logic below)
+    // so Chart.js never measures a hidden (0-size) canvas.
+    function initSalesChart() {
+      new Chart(document.getElementById("salesEmployeeChart"), {
+        type: "bar",
+        data: {
+          labels: topSalesEmployees.map((e) => e.name),
+          datasets: [{
+            data: topSalesEmployees.map((e) => e.revenue),
+            backgroundColor: COLOR_BLUE,
+            borderRadius: 4,
+            borderSkipped: false,
+            maxBarThickness: 20,
+          }],
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => "Revenue generated: " + formatCurrency(ctx.parsed.x),
+              },
+            },
+          },
+          scales: {
+            x: {
+              grid: { color: GRID_COLOR },
+              border: { display: false },
+              ticks: { callback: (v) => formatCompactCurrency(v) },
+            },
+            y: { grid: { display: false }, border: { color: GRID_COLOR } },
+          },
+        },
+      });
+    }
+
+    // Revenue by Region — single-hue column bar, ranked, no legend.
+    // Lazy-initialized on first visit to the "region" tab.
+    function initRegionChart() {
+      new Chart(document.getElementById("regionRevenueChart"), {
+        type: "bar",
+        data: {
+          labels: revenueByRegion.map((r) => r.region),
+          datasets: [{
+            data: revenueByRegion.map((r) => r.revenue),
+            backgroundColor: COLOR_PRIMARY,
+            borderRadius: 4,
+            borderSkipped: false,
+            maxBarThickness: 22,
+          }],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => "Revenue: " + formatCurrency(ctx.parsed.y),
+              },
+            },
+          },
+          scales: {
+            x: { grid: { display: false }, border: { color: GRID_COLOR } },
+            y: {
+              grid: { color: GRID_COLOR },
+              border: { display: false },
+              ticks: { callback: (v) => formatCompactCurrency(v) },
+            },
+          },
+        },
+      });
+    }
+
+    /* ---------------------------------------------------------------------
+     * Tables (table view keeps every charted value reachable without hover)
+     * ------------------------------------------------------------------- */
+
+    function growthBadge(value) {
+      const isPositive = value >= 0;
+      const colorClass = isPositive ? "text-green-400" : "text-red-400";
+      const icon = isPositive ? "trending-up" : "trending-down";
+      return (
+        '<span class="inline-flex items-center gap-1 font-medium ' + colorClass + '">' +
+        '<i data-lucide="' + icon + '" class="w-3.5 h-3.5"></i>' +
+        (isPositive ? "+" : "") + value.toFixed(1) + "%" +
+        "</span>"
+      );
+    }
+
+    const topProductsBody = document.getElementById("topProductsBody");
+    topProducts.forEach((p) => {
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-white/[0.03] transition";
+      tr.innerHTML =
+        '<td class="py-3 pr-4 text-white font-medium"></td>' +
+        '<td class="py-3 pr-4 text-gray-400"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-right text-white font-medium tabular-nums"></td>' +
+        '<td class="py-3 pl-4 text-right"></td>';
+      tr.children[0].textContent = p.name;
+      tr.children[1].textContent = p.category;
+      tr.children[2].textContent = p.units.toLocaleString("en-US");
+      tr.children[3].textContent = formatCurrency(p.revenue);
+      tr.children[4].innerHTML = growthBadge(p.growth);
+      topProductsBody.appendChild(tr);
+    });
+
+    const campaignBody = document.getElementById("campaignPerformanceBody");
+    campaignPerformance.forEach((c) => {
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-white/[0.03] transition";
+      tr.innerHTML =
+        '<td class="py-3 pr-4 text-white font-medium"></td>' +
+        '<td class="py-3 pr-4 text-gray-400"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pl-4 text-right text-white font-medium tabular-nums"></td>';
+      tr.children[0].textContent = c.name;
+      tr.children[1].textContent = c.channel;
+      tr.children[2].textContent = formatCurrency(c.spend);
+      tr.children[3].textContent = c.clicks.toLocaleString("en-US");
+      tr.children[4].textContent = c.conversions.toLocaleString("en-US");
+      tr.children[5].textContent = formatCurrency(c.cpa);
+      tr.children[6].textContent = c.roas.toFixed(1) + "x";
+      campaignBody.appendChild(tr);
+    });
+
+    function achievementBadge(pct) {
+      const isGood = pct >= 100;
+      const colorClass = isGood ? "text-green-400" : "text-red-400";
+      const icon = isGood ? "trending-up" : "trending-down";
+      return (
+        '<span class="inline-flex items-center gap-1 font-medium ' + colorClass + '">' +
+        '<i data-lucide="' + icon + '" class="w-3.5 h-3.5"></i>' +
+        pct.toFixed(0) + "% of target" +
+        "</span>"
+      );
+    }
+
+    const salesEmployeeBody = document.getElementById("salesEmployeeBody");
+    topSalesEmployees.forEach((emp, i) => {
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-white/[0.03] transition";
+      tr.innerHTML =
+        '<td class="py-3 pr-4 text-gray-400 tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-white font-medium"></td>' +
+        '<td class="py-3 pr-4 text-gray-400"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-right text-white font-medium tabular-nums"></td>' +
+        '<td class="py-3 pl-4 text-right"></td>';
+      tr.children[0].textContent = "#" + (i + 1);
+      tr.children[1].textContent = emp.name;
+      tr.children[2].textContent = emp.region;
+      tr.children[3].textContent = emp.orders.toLocaleString("en-US");
+      tr.children[4].textContent = formatCurrency(emp.revenue);
+      tr.children[5].innerHTML = achievementBadge(emp.achievement);
+      salesEmployeeBody.appendChild(tr);
+    });
+
+    const regionRevenueBody = document.getElementById("regionRevenueBody");
+    revenueByRegion.forEach((r) => {
+      const tr = document.createElement("tr");
+      tr.className = "hover:bg-white/[0.03] transition";
+      tr.innerHTML =
+        '<td class="py-3 pr-4 text-white font-medium"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-right text-white font-medium tabular-nums"></td>' +
+        '<td class="py-3 pr-4 text-right text-gray-300 tabular-nums"></td>' +
+        '<td class="py-3 pl-4 text-right"></td>';
+      tr.children[0].textContent = r.region;
+      tr.children[1].textContent = r.orders.toLocaleString("en-US");
+      tr.children[2].textContent = formatCurrency(r.revenue);
+      tr.children[3].textContent = formatCurrency(r.aov);
+      tr.children[4].innerHTML = growthBadge(r.growth);
+      regionRevenueBody.appendChild(tr);
+    });
+
+    /* ---------------------------------------------------------------------
+     * Tab switching — chart canvases in inactive tabs are lazy-initialized
+     * on first activation to avoid Chart.js measuring a hidden 0-size canvas.
+     * ------------------------------------------------------------------- */
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll("[data-tabpanel]");
+    let salesChartReady = false;
+    let regionChartReady = false;
+
+    function activateTab(name) {
+      tabButtons.forEach((btn) => {
+        const active = btn.dataset.tab === name;
+        btn.setAttribute("aria-selected", String(active));
+        btn.classList.toggle("border-primary", active);
+        btn.classList.toggle("text-white", active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("text-gray-400", !active);
+      });
+      tabPanels.forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.tabpanel !== name);
+      });
+      if (name === "sales" && !salesChartReady) {
+        initSalesChart();
+        salesChartReady = true;
+      }
+      if (name === "region" && !regionChartReady) {
+        initRegionChart();
+        regionChartReady = true;
+      }
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
