@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopWave — Home</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: "#090A14",
+            primary: "#DF6B33",
+          },
+          fontFamily: {
+            heading: ["Poppins", "sans-serif"],
+            body: ["Inter", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    body {
+      font-family: "Inter", sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="bg-bg text-white min-h-screen">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-bg/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <a href="#home" class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-primary"></i>
+          </div>
+          <span class="font-heading font-extrabold text-lg text-white">ShopWave</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="text-sm font-medium text-gray-300 hover:text-primary transition">Home</a>
+          <a href="#about" class="text-sm font-medium text-gray-300 hover:text-primary transition">About</a>
+          <a href="#products" class="text-sm font-medium text-gray-300 hover:text-primary transition">Products</a>
+          <a href="#contact" class="text-sm font-medium text-gray-300 hover:text-primary transition">Contact</a>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-3">
+          <a href="login.html" class="text-sm font-medium text-gray-300 hover:text-white transition">Sign In</a>
+          <a href="register.html" class="inline-flex items-center gap-1.5 bg-primary hover:bg-primary/90 active:scale-[0.98] text-white text-sm font-semibold rounded-xl px-4 py-2.5 transition shadow-lg shadow-primary/25">
+            Sign Up
+          </a>
+        </div>
+
+        <button type="button" id="mobileMenuToggle" class="md:hidden text-gray-300 hover:text-white transition" aria-label="Toggle menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+
+      <!-- Mobile nav -->
+      <div id="mobileMenu" class="md:hidden hidden pb-4 space-y-1">
+        <a href="#home" class="block px-2 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition">Home</a>
+        <a href="#about" class="block px-2 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition">About</a>
+        <a href="#products" class="block px-2 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition">Products</a>
+        <a href="#contact" class="block px-2 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:bg-white/5 hover:text-white transition">Contact</a>
+        <div class="flex items-center gap-3 px-2 pt-3">
+          <a href="login.html" class="flex-1 text-center text-sm font-medium text-gray-300 border border-white/10 rounded-xl py-2.5 hover:text-white transition">Sign In</a>
+          <a href="register.html" class="flex-1 text-center bg-primary text-white text-sm font-semibold rounded-xl py-2.5 transition">Sign Up</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Home / Hero -->
+    <section id="home" class="relative overflow-hidden px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-flex items-center gap-2 bg-primary/10 border border-primary/30 text-primary text-xs font-semibold px-3.5 py-1.5 rounded-full mb-5">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            New Season Arrivals
+          </span>
+          <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-5">
+            Everything You Need, <span class="text-primary">Delivered Fast</span>
+          </h1>
+          <p class="text-gray-400 text-base sm:text-lg mb-8 max-w-lg">
+            Discover quality electronics, fashion, home goods and more — all in one place, with secure checkout and fast shipping nationwide.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a href="#products" class="inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 active:scale-[0.98] text-white font-heading font-bold text-sm rounded-xl px-6 py-3.5 transition shadow-lg shadow-primary/25">
+              Shop Now
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#about" class="inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white font-heading font-bold text-sm rounded-xl px-6 py-3.5 transition">
+              Learn More
+            </a>
+          </div>
+          <div class="flex items-center gap-6 mt-10">
+            <div>
+              <p class="font-heading font-extrabold text-2xl text-white">50K+</p>
+              <p class="text-gray-500 text-xs mt-0.5">Happy Customers</p>
+            </div>
+            <div class="w-px h-10 bg-white/10"></div>
+            <div>
+              <p class="font-heading font-extrabold text-2xl text-white">4.8/5</p>
+              <p class="text-gray-500 text-xs mt-0.5">Average Rating</p>
+            </div>
+            <div class="w-px h-10 bg-white/10"></div>
+            <div>
+              <p class="font-heading font-extrabold text-2xl text-white">120+</p>
+              <p class="text-gray-500 text-xs mt-0.5">Brands</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative hidden lg:flex items-center justify-center">
+          <div class="absolute w-72 h-72 bg-primary/20 rounded-full blur-3xl"></div>
+          <div class="relative bg-white/[0.03] border border-white/10 rounded-3xl shadow-2xl shadow-black/40 p-8 backdrop-blur-sm w-full max-w-sm">
+            <div class="flex items-center justify-center w-16 h-16 rounded-2xl bg-primary/10 border border-primary/30 mb-6 mx-auto">
+              <i data-lucide="package" class="w-8 h-8 text-primary"></i>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3">
+                <i data-lucide="truck" class="w-5 h-5 text-primary"></i>
+                <div>
+                  <p class="text-sm font-medium text-white">Free Shipping</p>
+                  <p class="text-xs text-gray-500">On orders over $50</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3">
+                <i data-lucide="shield-check" class="w-5 h-5 text-primary"></i>
+                <div>
+                  <p class="text-sm font-medium text-white">Secure Payment</p>
+                  <p class="text-xs text-gray-500">100% protected checkout</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-3">
+                <i data-lucide="headset" class="w-5 h-5 text-primary"></i>
+                <div>
+                  <p class="text-sm font-medium text-white">24/7 Support</p>
+                  <p class="text-xs text-gray-500">Here whenever you need us</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-primary text-xs font-semibold uppercase tracking-wide">About Us</span>
+          <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mt-2 mb-4">Who We Are</h2>
+          <p class="text-gray-400 text-sm sm:text-base">
+            ShopWave started in 2016 with a simple idea: online shopping should be fast, honest and enjoyable. Today
+            we serve customers nationwide, partnering with over 120 trusted brands to bring quality electronics,
+            fashion, home goods, beauty and sporting products straight to your door.
+          </p>
+        </div>
+
+        <!-- Stats -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 text-center">
+            <i data-lucide="award" class="w-6 h-6 text-primary mx-auto mb-3"></i>
+            <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">8+</p>
+            <p class="text-gray-500 text-xs mt-1">Years of Experience</p>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 text-center">
+            <i data-lucide="users" class="w-6 h-6 text-primary mx-auto mb-3"></i>
+            <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">50K+</p>
+            <p class="text-gray-500 text-xs mt-1">Happy Customers</p>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 text-center">
+            <i data-lucide="package" class="w-6 h-6 text-primary mx-auto mb-3"></i>
+            <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">200K+</p>
+            <p class="text-gray-500 text-xs mt-1">Products Delivered</p>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 text-center">
+            <i data-lucide="globe" class="w-6 h-6 text-primary mx-auto mb-3"></i>
+            <p class="font-heading font-extrabold text-xl sm:text-2xl text-white">63</p>
+            <p class="text-gray-500 text-xs mt-1">Provinces Served</p>
+          </div>
+        </div>
+
+        <!-- Values -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4">
+              <i data-lucide="badge-check" class="w-5 h-5 text-primary"></i>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-1.5">Quality Guaranteed</h3>
+            <p class="text-gray-400 text-sm">Every product is checked against strict quality standards before it ships.</p>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4">
+              <i data-lucide="truck" class="w-5 h-5 text-primary"></i>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-1.5">Fast Shipping</h3>
+            <p class="text-gray-400 text-sm">Most orders arrive within 2–4 business days, nationwide.</p>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4">
+              <i data-lucide="shield-check" class="w-5 h-5 text-primary"></i>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-1.5">Secure Payments</h3>
+            <p class="text-gray-400 text-sm">Every transaction is encrypted and protected end to end.</p>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6">
+            <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center mb-4">
+              <i data-lucide="headset" class="w-5 h-5 text-primary"></i>
+            </div>
+            <h3 class="font-heading font-bold text-white text-base mb-1.5">24/7 Support</h3>
+            <p class="text-gray-400 text-sm">Our team is always on hand to help, day or night.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="text-primary text-xs font-semibold uppercase tracking-wide">Products</span>
+          <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mt-2 mb-4">Our Product Catalog</h2>
+          <p class="text-gray-400 text-sm sm:text-base">Browse our best-selling items across every category.</p>
+        </div>
+
+        <!-- Category filter tabs -->
+        <div id="categoryFilters" class="flex flex-wrap items-center justify-center gap-2 mb-10"></div>
+
+        <!-- Product grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-primary text-xs font-semibold uppercase tracking-wide">Contact</span>
+          <h2 class="font-heading font-extrabold text-2xl sm:text-3xl text-white mt-2 mb-4">Get In Touch</h2>
+          <p class="text-gray-400 text-sm sm:text-base">
+            Questions about an order or a product? Send us a message — we typically reply within one business day.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-5 gap-8">
+          <!-- Contact info -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5 text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-white text-sm mb-1">Our Address</h3>
+                <p class="text-gray-400 text-sm">123 Nguyen Hue Street, District 1, Ho Chi Minh City, Vietnam</p>
+              </div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5 text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-white text-sm mb-1">Phone</h3>
+                <p class="text-gray-400 text-sm">+84 28 1234 5678</p>
+              </div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5 text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-white text-sm mb-1">Email</h3>
+                <p class="text-gray-400 text-sm">support@shopwave.com</p>
+              </div>
+            </div>
+            <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center shrink-0">
+                <i data-lucide="clock" class="w-5 h-5 text-primary"></i>
+              </div>
+              <div>
+                <h3 class="font-heading font-bold text-white text-sm mb-1">Working Hours</h3>
+                <p class="text-gray-400 text-sm">Mon – Sat: 8:00 AM – 9:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact form -->
+          <div class="lg:col-span-3 bg-white/[0.03] border border-white/10 rounded-2xl shadow-2xl shadow-black/40 p-6 sm:p-8 backdrop-blur-sm">
+            <form id="contactForm" class="space-y-5" novalidate>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contactName" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500">
+                      <i data-lucide="user" class="w-5 h-5"></i>
+                    </span>
+                    <input
+                      type="text"
+                      id="contactName"
+                      name="name"
+                      placeholder="John Doe"
+                      class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm text-white placeholder-gray-500 outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition"
+                      required
+                    />
+                  </div>
+                  <p id="contactNameError" class="hidden items-center gap-1.5 text-xs text-red-400 mt-2">
+                    <i data-lucide="circle-alert" class="w-3.5 h-3.5"></i>
+                    <span></span>
+                  </p>
+                </div>
+
+                <div>
+                  <label for="contactEmail" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                  <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500">
+                      <i data-lucide="mail" class="w-5 h-5"></i>
+                    </span>
+                    <input
+                      type="email"
+                      id="contactEmail"
+                      name="email"
+                      placeholder="you@example.com"
+                      class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm text-white placeholder-gray-500 outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition"
+                      required
+                    />
+                  </div>
+                  <p id="contactEmailError" class="hidden items-center gap-1.5 text-xs text-red-400 mt-2">
+                    <i data-lucide="circle-alert" class="w-3.5 h-3.5"></i>
+                    <span></span>
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <label for="contactSubject" class="block text-sm font-medium text-gray-300 mb-2">
+                  Subject <span class="text-gray-500 font-normal">(optional)</span>
+                </label>
+                <div class="relative">
+                  <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500">
+                    <i data-lucide="tag" class="w-5 h-5"></i>
+                  </span>
+                  <input
+                    type="text"
+                    id="contactSubject"
+                    name="subject"
+                    placeholder="Order inquiry"
+                    class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm text-white placeholder-gray-500 outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="contactMessage" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
+                <div class="relative">
+                  <span class="absolute top-3 left-0 flex items-center pl-3.5 text-gray-500">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                  </span>
+                  <textarea
+                    id="contactMessage"
+                    name="message"
+                    rows="4"
+                    placeholder="How can we help?"
+                    class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-sm text-white placeholder-gray-500 outline-none focus:border-primary focus:ring-2 focus:ring-primary/30 transition resize-none"
+                    required
+                  ></textarea>
+                </div>
+                <p id="contactMessageError" class="hidden items-center gap-1.5 text-xs text-red-400 mt-2">
+                  <i data-lucide="circle-alert" class="w-3.5 h-3.5"></i>
+                  <span></span>
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 active:scale-[0.98] text-white font-heading font-bold text-sm rounded-xl px-6 py-3.5 transition shadow-lg shadow-primary/25"
+              >
+                Send Message
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 px-4 sm:px-6 lg:px-8 py-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-9 h-9 rounded-xl bg-primary/10 border border-primary/30 flex items-center justify-center">
+              <i data-lucide="shopping-bag" class="w-4 h-4 text-primary"></i>
+            </div>
+            <span class="font-heading font-extrabold text-white">ShopWave</span>
+          </div>
+          <p class="text-gray-500 text-sm">Quality products, fast delivery, and support you can count on.</p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-heading font-bold text-sm mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="text-gray-400 hover:text-primary transition">Home</a></li>
+            <li><a href="#about" class="text-gray-400 hover:text-primary transition">About</a></li>
+            <li><a href="#products" class="text-gray-400 hover:text-primary transition">Products</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-primary transition">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-heading font-bold text-sm mb-3">Account</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="login.html" class="text-gray-400 hover:text-primary transition">Sign In</a></li>
+            <li><a href="register.html" class="text-gray-400 hover:text-primary transition">Create Account</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-heading font-bold text-sm mb-3">Follow Us</h4>
+          <div class="flex items-center gap-3">
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/40 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/40 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="X (Twitter)" class="w-9 h-9 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary/40 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.9 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zm-1.29 19.494h2.04L6.486 3.24H4.298z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-6 text-center text-xs text-gray-600">
+        © 2026 ShopWave. All rights reserved. All content on this page is for demonstration purposes only.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-20 opacity-0 bg-white/10 border border-white/10 backdrop-blur-md text-white text-sm font-medium px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 transition-all duration-300 z-50">
+    <i data-lucide="circle-check-big" class="w-4 h-4 text-green-400"></i>
+    <span id="toastMessage">Added to cart</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    /* ---------------------------------------------------------------------
+     * Mobile nav
+     * ------------------------------------------------------------------- */
+    const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    mobileMenuToggle.addEventListener("click", () => {
+      const willOpen = mobileMenu.classList.contains("hidden");
+      mobileMenu.classList.toggle("hidden");
+      mobileMenuToggle.setAttribute("aria-expanded", String(willOpen));
+    });
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        mobileMenu.classList.add("hidden");
+        mobileMenuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* ---------------------------------------------------------------------
+     * Toast notification
+     * ------------------------------------------------------------------- */
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = message;
+      clearTimeout(toastTimeout);
+      toast.classList.remove("opacity-0", "translate-y-20");
+      toast.classList.add("opacity-100", "translate-y-0");
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-20");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    /* ---------------------------------------------------------------------
+     * Mock product catalog — categories match the taxonomy used in
+     * charts.html so the two pages tell a consistent story.
+     * ------------------------------------------------------------------- */
+    const CATEGORY_ICONS = {
+      "Electronics": "smartphone",
+      "Fashion": "shirt",
+      "Home & Living": "lamp",
+      "Beauty & Personal Care": "sparkles",
+      "Sports & Outdoors": "dumbbell",
+    };
+
+    const CATEGORIES = ["All", "Electronics", "Fashion", "Home & Living", "Beauty & Personal Care", "Sports & Outdoors"];
+
+    const products = [
+      { name: "Wireless Earbuds Pro", category: "Electronics", price: 49.99, rating: 4.8 },
+      { name: "Smart Fitness Watch", category: "Electronics", price: 89.99, rating: 4.6 },
+      { name: "Bluetooth Speaker Mini", category: "Electronics", price: 39.99, rating: 4.6 },
+      { name: "Men's Running Shoes", category: "Fashion", price: 59.99, rating: 4.5 },
+      { name: "Women's Denim Jacket", category: "Fashion", price: 54.99, rating: 4.3 },
+      { name: "Minimalist Desk Lamp", category: "Home & Living", price: 24.99, rating: 4.4 },
+      { name: "Ceramic Coffee Mug Set", category: "Home & Living", price: 19.99, rating: 4.5 },
+      { name: "Organic Skincare Set", category: "Beauty & Personal Care", price: 34.99, rating: 4.9 },
+      { name: "Yoga Mat Premium", category: "Sports & Outdoors", price: 29.99, rating: 4.7 },
+      { name: "Resistance Bands Set", category: "Sports & Outdoors", price: 17.99, rating: 4.6 },
+    ];
+
+    let activeCategory = "All";
+
+    function pillClass(active) {
+      return active
+        ? "px-4 py-2 rounded-full text-sm font-medium bg-primary text-white transition"
+        : "px-4 py-2 rounded-full text-sm font-medium bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-primary/50 transition";
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById("categoryFilters");
+      container.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.category = cat;
+        btn.textContent = cat;
+        btn.className = pillClass(cat === activeCategory);
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          container.querySelectorAll("button").forEach((b) => {
+            b.className = pillClass(b.dataset.category === activeCategory);
+          });
+          renderProducts();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+      const filtered = activeCategory === "All" ? products : products.filter((p) => p.category === activeCategory);
+
+      filtered.forEach((p) => {
+        const card = document.createElement("div");
+        card.className = "bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden hover:border-primary/40 transition";
+        card.innerHTML =
+          '<div class="h-36 bg-primary/10 flex items-center justify-center">' +
+            '<i class="category-icon w-10 h-10 text-primary"></i>' +
+          "</div>" +
+          '<div class="p-4">' +
+            '<span class="category-label text-xs text-gray-500"></span>' +
+            '<h3 class="name-label font-heading font-bold text-white text-sm mt-1 mb-2"></h3>' +
+            '<div class="flex items-center gap-1 mb-3">' +
+              '<i data-lucide="star" class="w-3.5 h-3.5 text-primary"></i>' +
+              '<span class="rating-label text-xs text-gray-400"></span>' +
+            "</div>" +
+            '<div class="flex items-center justify-between">' +
+              '<span class="price-label font-heading font-extrabold text-white"></span>' +
+              '<button type="button" class="add-to-cart-btn inline-flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 border border-primary/30 text-primary hover:bg-primary hover:text-white transition">' +
+                '<i data-lucide="shopping-cart" class="w-4 h-4"></i>' +
+              "</button>" +
+            "</div>" +
+          "</div>";
+
+        card.querySelector(".category-icon").setAttribute("data-lucide", CATEGORY_ICONS[p.category]);
+        card.querySelector(".category-label").textContent = p.category;
+        card.querySelector(".name-label").textContent = p.name;
+        card.querySelector(".rating-label").textContent = p.rating.toFixed(1);
+        card.querySelector(".price-label").textContent = "$" + p.price.toFixed(2);
+
+        const addBtn = card.querySelector(".add-to-cart-btn");
+        addBtn.setAttribute("aria-label", "Add " + p.name + " to cart");
+        addBtn.addEventListener("click", () => showToast(p.name + " added to cart"));
+
+        grid.appendChild(card);
+      });
+
+      lucide.createIcons();
+    }
+
+    renderCategoryFilters();
+    renderProducts();
+
+    /* ---------------------------------------------------------------------
+     * Contact form validation
+     * ------------------------------------------------------------------- */
+    const contactForm = document.getElementById("contactForm");
+    const contactNameInput = document.getElementById("contactName");
+    const contactNameError = document.getElementById("contactNameError");
+    const contactEmailInput = document.getElementById("contactEmail");
+    const contactEmailError = document.getElementById("contactEmailError");
+    const contactMessageInput = document.getElementById("contactMessage");
+    const contactMessageError = document.getElementById("contactMessageError");
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function setFieldError(input, errorEl, message) {
+      if (message) {
+        input.classList.add("border-red-500", "focus:border-red-500", "focus:ring-red-500/30");
+        input.classList.remove("border-white/10", "focus:border-primary", "focus:ring-primary/30");
+        errorEl.querySelector("span").textContent = message;
+        errorEl.classList.remove("hidden");
+        errorEl.classList.add("flex");
+      } else {
+        input.classList.remove("border-red-500", "focus:border-red-500", "focus:ring-red-500/30");
+        input.classList.add("border-white/10", "focus:border-primary", "focus:ring-primary/30");
+        errorEl.classList.add("hidden");
+        errorEl.classList.remove("flex");
+      }
+    }
+
+    function validateContactName() {
+      if (!contactNameInput.value.trim()) {
+        setFieldError(contactNameInput, contactNameError, "Full name is required");
+        return false;
+      }
+      setFieldError(contactNameInput, contactNameError, "");
+      return true;
+    }
+
+    function validateContactEmail() {
+      const value = contactEmailInput.value.trim();
+      if (!value) {
+        setFieldError(contactEmailInput, contactEmailError, "Email is required");
+        return false;
+      }
+      if (!emailRegex.test(value)) {
+        setFieldError(contactEmailInput, contactEmailError, "Invalid email address");
+        return false;
+      }
+      setFieldError(contactEmailInput, contactEmailError, "");
+      return true;
+    }
+
+    function validateContactMessage() {
+      if (!contactMessageInput.value.trim()) {
+        setFieldError(contactMessageInput, contactMessageError, "Message is required");
+        return false;
+      }
+      setFieldError(contactMessageInput, contactMessageError, "");
+      return true;
+    }
+
+    contactNameInput.addEventListener("input", () => {
+      if (!contactNameError.classList.contains("hidden")) validateContactName();
+    });
+    contactNameInput.addEventListener("blur", validateContactName);
+
+    contactEmailInput.addEventListener("input", () => {
+      if (!contactEmailError.classList.contains("hidden")) validateContactEmail();
+    });
+    contactEmailInput.addEventListener("blur", validateContactEmail);
+
+    contactMessageInput.addEventListener("input", () => {
+      if (!contactMessageError.classList.contains("hidden")) validateContactMessage();
+    });
+    contactMessageInput.addEventListener("blur", validateContactMessage);
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const isNameValid = validateContactName();
+      const isEmailValid = validateContactEmail();
+      const isMessageValid = validateContactMessage();
+      if (isNameValid && isEmailValid && isMessageValid) {
+        showToast("Message sent — we'll get back to you soon");
+        contactForm.reset();
+        setFieldError(contactNameInput, contactNameError, "");
+        setFieldError(contactEmailInput, contactEmailError, "");
+        setFieldError(contactMessageInput, contactMessageError, "");
+      }
+    });
+  </script>
+</body>
+</html>
